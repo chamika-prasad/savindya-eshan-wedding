@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+
+# TypeScript incremental build caches — regenerated on every type check
+*.tsbuildinfo
+
+# Local editor/tool settings — specific to one machine
+.claude/settings.local.json
+
+# Full-resolution photo originals — kept locally, not deployed
+originals/

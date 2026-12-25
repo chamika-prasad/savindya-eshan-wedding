@@ -1,0 +1,1306 @@
+:root {
+  /* ---------- Colour tokens — peach · blush · burnt orange · white ----------
+     Mirrors the wedding decor palette. Change a value here and it updates
+     everywhere on the site.
+
+     The page stays light and warm throughout — peach and blush do the
+     decorating, burnt orange is used sparingly as the accent (headings,
+     buttons, dividers) rather than as a heavy background. */
+  --burnt-deep: #6d2c0d;   /* deepest burnt orange — headings                */
+  --burnt: #a8410d;        /* burnt orange — primary accent                  */
+  --burnt-soft: #d9702f;   /* lifted burnt orange — hovers, highlights       */
+  --peach: #f7b799;        /* peach                                          */
+  --peach-light: #ffe0cc;  /* pale peach — section bands                     */
+  --peach-wash: #fff1e6;   /* softest peach — background bands               */
+  --blush: #f3c6c2;        /* blush                                          */
+  --blush-deep: #e0a09b;
+  --blush-wash: #fdeceb;
+  --white: #ffffff;
+  --cream: #fffaf6;        /* off-white page ground                          */
+  --ink: #4a2418;          /* warm brown body text                           */
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --section-pad: clamp(3.5rem, 8vw, 6.5rem);
+  --edge-pad: clamp(1.25rem, 6vw, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  color: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section {
+  padding: var(--section-pad) var(--edge-pad);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft peach band — alternates with the cream sections for gentle rhythm. */
+.section--peach {
+  /* Solid colour first so text is never stranded if the gradient
+     doesn't paint. */
+  background-color: var(--peach-wash);
+  background-image: linear-gradient(165deg, var(--peach-wash) 0%, var(--peach-light) 58%, var(--blush-wash) 100%);
+  color: var(--ink);
+}
+
+.section--cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.section-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.section--peach .eyebrow {
+  color: var(--burnt);
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.15;
+  margin-bottom: 1.4rem;
+}
+
+.section--peach .section-title {
+  color: var(--burnt-deep);
+}
+
+.section-lede {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.75;
+  font-weight: 300;
+  max-width: 620px;
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- floating hearts ---------- */
+.hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.heart {
+  position: absolute;
+  bottom: calc(var(--size) * -2);
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  color: var(--blush);
+  will-change: transform, opacity;
+  animation: heart-rise var(--duration) linear var(--delay) infinite;
+}
+.heart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Alternating tints so the drift reads as peach + blush, not one flat pink.
+   All of them are warm enough to stay visible against the cream and peach
+   sections — a white heart would disappear there. */
+.heart:nth-child(3n) { color: var(--peach); }
+.heart:nth-child(4n) { color: var(--blush-deep); }
+.heart:nth-child(5n) { color: var(--burnt-soft); }
+
+@keyframes heart-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--peak-opacity);
+  }
+  85% {
+    opacity: var(--peak-opacity);
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(-1 * var(--rise, 100vh)), 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* App-wide drift layer: pinned to the viewport so hearts rise across the
+   cover and every section below it, for the whole visit. It sits above the
+   section backgrounds (which are opaque, so a layer behind them would be
+   invisible) but ignores clicks, and the tints stay light enough not to
+   compete with the text underneath. */
+.hearts--global {
+  position: fixed;
+  z-index: 6;
+  --rise: 118vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hearts {
+    display: none;
+  }
+}
+
+/* ---------- section divider: two tapered rules around a small heart ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1.6rem 0 2.2rem;
+  /* Sets the colour the rules fade into; the heart overrides it below. */
+  color: var(--blush-deep);
+}
+.divider .line {
+  height: 1px;
+  width: clamp(30px, 8vw, 90px);
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.divider .line.right {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+.divider svg {
+  width: 15px;
+  height: 15px;
+  color: var(--burnt-soft);
+  flex-shrink: 0;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--burnt);
+  background: transparent;
+  color: var(--burnt);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Slim, but kept at ~44px tall so it's still an easy tap target. */
+  padding: 0.8rem 2.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.25s ease,
+    box-shadow 0.35s ease;
+}
+.btn:hover {
+  background: var(--burnt);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--burnt-soft);
+  outline-offset: 3px;
+}
+
+.btn--solid {
+  background: var(--burnt);
+  color: var(--white);
+  border-color: var(--burnt);
+  box-shadow: 0 14px 30px -14px rgba(109, 44, 13, 0.55);
+}
+.btn--solid:hover {
+  background: var(--burnt-soft);
+  border-color: var(--burnt-soft);
+  color: var(--white);
+}
+
+.btn--dark {
+  border-color: var(--burnt);
+  color: var(--burnt);
+}
+.btn--dark:hover {
+  background: var(--burnt);
+  color: var(--white);
+}
+
+/* ================= COVER ================= */
+/* The photo fills the whole entrance screen; the names sit on top of it. */
+.cover {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  /* Text sits in the lower third so the couple's faces stay clear. */
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--peach-wash);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.cover.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* <picture> shouldn't create a box of its own — the <img> inside positions
+   itself against .cover. */
+.cover-picture {
+  display: contents;
+}
+
+/* On landscape screens a portrait photo gets cropped to a wide band, and a
+   centred band lands on the couple's torsos. Pulling the crop upwards puts
+   their faces in view instead. Phones (portrait) keep the centred crop.
+   Tune the percentage if you swap the photo: smaller = higher up. */
+@media (min-aspect-ratio: 1/1) {
+  .cover-photo {
+    object-position: center 28%;
+  }
+  /* A proper wide photo barely crops, so it wants to stay centred. */
+  .cover-photo.has-wide {
+    object-position: center;
+  }
+}
+.cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--peach), var(--blush-deep));
+}
+.cover-fallback svg {
+  width: clamp(80px, 22vw, 130px);
+  height: clamp(80px, 22vw, 130px);
+  color: var(--white);
+  opacity: 0.85;
+}
+
+/* Keeps the white lettering readable over any photo — darkest at the top
+   and bottom where the text actually sits. */
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(58, 26, 14, 0.55) 0%,
+    rgba(58, 26, 14, 0.22) 34%,
+    rgba(58, 26, 14, 0.38) 66%,
+    rgba(58, 26, 14, 0.72) 100%
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.5rem clamp(5rem, 19vh, 9.5rem);
+  width: 100%;
+}
+
+.cover-eyebrow {
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: clamp(0.8rem, 3.4vw, 1rem);
+  color: var(--white);
+  opacity: 0.95;
+  margin-bottom: 2.1rem;
+  text-shadow: 0 1px 12px rgba(58, 26, 14, 0.5);
+}
+.cover-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(2.7rem, 11vw, 4.8rem);
+  line-height: 1.02;
+  font-weight: 500;
+  color: var(--white);
+  text-shadow: 0 2px 26px rgba(58, 26, 14, 0.5);
+}
+.cover-name {
+  display: block;
+}
+.cover-names .amp {
+  display: block;
+  font-style: italic;
+  font-size: 0.4em;
+  color: var(--peach-light);
+  margin: 0.1em 0;
+}
+.cover-date {
+  margin-top: 2.3rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.84rem, 3.2vw, 1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  opacity: 0.95;
+  text-shadow: 0 1px 12px rgba(58, 26, 14, 0.5);
+}
+.cover-cta {
+  margin-top: 2.9rem;
+}
+
+/* Peach button with deep-burnt lettering — softer than solid burnt orange,
+   and it still ties back to the decor palette. */
+.cover .btn--solid {
+  background: var(--peach);
+  color: var(--burnt-deep);
+  border-color: var(--peach);
+  box-shadow: 0 16px 34px -14px rgba(58, 26, 14, 0.7);
+}
+.cover .btn--solid:hover {
+  background: var(--peach-light);
+  border-color: var(--peach-light);
+  color: var(--burnt-deep);
+}
+.cover .btn:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ================= INVITATION ================= */
+.invitation-card {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.invitation-names {
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  margin: 1rem 0;
+  color: var(--burnt-deep);
+}
+.invitation-names .amp {
+  font-style: italic;
+  color: var(--burnt-soft);
+  margin: 0 0.3em;
+}
+
+/* ================= COUNTDOWN ================= */
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.6rem, 3vw, 1.6rem);
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.countdown-unit {
+  min-width: 78px;
+  text-align: center;
+}
+.countdown-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  color: var(--burnt-deep);
+  line-height: 1;
+  font-weight: 500;
+}
+.countdown-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burnt);
+}
+
+/* ================= OUR STORY / SLIDESHOW ================= */
+.story-text {
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.85;
+  text-align: center;
+  max-width: 640px;
+  /* Paragraph spacing between lines; the gap before the photos comes from
+     the last one only. */
+  margin: 0 auto 1.1rem;
+  font-style: italic;
+  color: var(--burnt-deep);
+}
+.story-text:last-of-type {
+  margin-bottom: 3rem;
+}
+
+.slideshow {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.slideshow-frame {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--peach), var(--blush-deep));
+  box-shadow: 0 24px 48px -20px rgba(109, 44, 13, 0.38);
+}
+.slideshow-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slideshow-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem;
+}
+.slideshow-placeholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.85;
+}
+.slideshow-placeholder span {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  max-width: 260px;
+}
+.slideshow-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.6rem 1.4rem 1.2rem;
+  background: linear-gradient(to top, rgba(109, 44, 13, 0.85), transparent);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  text-align: left;
+}
+.slideshow-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+.slideshow-arrow {
+  background: none;
+  border: 1px solid var(--blush-deep);
+  color: var(--burnt);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.slideshow-arrow:hover {
+  background: var(--burnt);
+  border-color: var(--burnt);
+  color: var(--white);
+}
+.slideshow-arrow svg { width: 16px; height: 16px; }
+.slideshow-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.slideshow-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blush-deep);
+  opacity: 0.5;
+  padding: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+.slideshow-dots button.active {
+  opacity: 1;
+  background: var(--burnt);
+  transform: scale(1.25);
+}
+
+/* ================= TIMELINE ================= */
+.timeline {
+  position: relative;
+  margin-top: 1rem;
+}
+
+/* The route: a dotted trail curving from stop to stop, like a path drawn on
+   a map. Pale dots show the whole day; the coloured ones fill in step with
+   the guest's scroll position. The path is measured and generated in
+   Timeline.tsx, so it weaves between the alternating cards on desktop and
+   runs straight down the single column on a phone. */
+.timeline-route {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.route-track,
+.route-fill {
+  fill: none;
+  stroke-linecap: round;
+  /* A near-zero dash with a round cap renders as a dot. */
+  stroke-dasharray: 0.1 14;
+}
+.route-track {
+  stroke: var(--blush-deep);
+  stroke-width: 3;
+  opacity: 0.8;
+}
+.route-fill {
+  stroke: var(--burnt);
+  stroke-width: 3.4;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1.6rem;
+  padding: 0 0 2.4rem 0;
+  margin-left: 0;
+  /* Staggers entrances when several items are on screen together. */
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-marker {
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  border: 1px solid var(--burnt-soft);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 6px 14px -8px rgba(109, 44, 13, 0.5);
+  /* Pops in just after its card has settled. */
+  transform: scale(0.5);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  transition-delay: calc(var(--i, 0) * 70ms + 220ms);
+}
+.timeline-item.is-visible .timeline-marker {
+  transform: scale(1);
+  opacity: 1;
+}
+/* Fills with peach the moment the route reaches this stop. */
+.timeline-marker::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--peach);
+  z-index: 0;
+  opacity: clamp(0, (var(--progress, 0) - var(--at, 0)) * 30, 1);
+  transition: opacity 0.35s ease;
+}
+.timeline-marker svg {
+  position: relative;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  color: var(--burnt);
+}
+.timeline-card {
+  min-width: 0; /* lets the detail text wrap instead of stretching the row */
+}
+.timeline-time {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--burnt);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+  display: block;
+}
+.timeline-title {
+  font-size: 1.28rem;
+  margin-bottom: 0.3rem;
+  color: var(--burnt-deep);
+}
+.timeline-detail {
+  font-size: 0.9rem;
+  color: var(--ink);
+  opacity: 0.8;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+/* On wider screens the events alternate either side of a centre spine.
+   Phones keep the single column — a zig-zag is unreadable narrow. */
+@media (min-width: 760px) {
+  .timeline-item {
+    display: block;
+    width: 50%;
+    padding-bottom: 3rem;
+  }
+  .timeline-item.is-left {
+    padding-right: 3.2rem;
+    text-align: right;
+  }
+  .timeline-item.is-right {
+    margin-left: 50%;
+    padding-left: 3.2rem;
+  }
+  .timeline-marker {
+    position: absolute;
+    top: 0;
+  }
+  .timeline-item.is-left .timeline-marker {
+    right: -18.5px;
+  }
+  .timeline-item.is-right .timeline-marker {
+    left: -18.5px;
+  }
+  /* Keep the copy hugging the spine on the left-hand side. */
+  .timeline-item.is-left .timeline-detail {
+    margin-left: auto;
+  }
+
+  /* Cards arrive from their own side rather than all from below. */
+  .timeline-item.is-left {
+    transform: translateX(-28px);
+  }
+  .timeline-item.is-right {
+    transform: translateX(28px);
+  }
+  .timeline-item.is-left.is-visible,
+  .timeline-item.is-right.is-visible {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-marker::after {
+    opacity: 1;
+  }
+  .timeline-marker {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .timeline-item.is-left,
+  .timeline-item.is-right {
+    transform: none;
+  }
+}
+
+/* ================= VENUE ================= */
+.venue-grid {
+  display: grid;
+  gap: 2.4rem;
+}
+.venue-info {
+  text-align: center;
+}
+.venue-name {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  margin-bottom: 0.4rem;
+  color: var(--burnt-deep);
+}
+.venue-hall {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  color: var(--burnt-soft);
+  margin-bottom: 0.6rem;
+}
+.venue-address {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-bottom: 1.6rem;
+}
+.map-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--blush);
+  box-shadow: 0 20px 44px -24px rgba(109, 44, 13, 0.32);
+}
+.map-frame iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  display: block;
+}
+.venue-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+}
+
+/* ================= RSVP ================= */
+.rsvp {
+  text-align: center;
+}
+.rsvp-note {
+  font-size: 0.85rem;
+  color: var(--ink);
+  opacity: 0.75;
+  margin-top: 1.3rem;
+  text-align: center; /* the form is left-aligned; this line stays centred */
+}
+.rsvp .btn {
+  font-size: 0.92rem;
+  padding: 0.80rem 2.6rem;
+}
+
+/* ---------- RSVP form ---------- */
+.rsvp-form {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Honeypot — off-screen rather than display:none, which some bots skip. */
+.rsvp-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The last field already has the button's own margin below it — a second
+   gap on top of that leaves a hole. */
+.rsvp-step .field:last-of-type {
+  margin-bottom: 0;
+}
+
+.field {
+  margin-bottom: 1.6rem;
+  border: 0;
+  padding: 0;
+  min-width: 0; /* stops fieldset forcing the grid wide on mobile */
+}
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--burnt);
+  margin-bottom: 0.7rem;
+  padding: 0;
+}
+.field-label-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.field-input {
+  width: 100%;
+  /* 44px keeps it comfortable to tap without looking like a text area. */
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.field-input::placeholder {
+  color: var(--ink);
+  opacity: 0.4;
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--burnt);
+  box-shadow: 0 0 0 3px rgba(168, 65, 13, 0.16);
+}
+.field-input.has-error {
+  border-color: var(--burnt);
+  background: var(--blush-wash);
+}
+
+/* ---------- one question at a time ---------- */
+.rsvp-step {
+  animation: step-in 0.35s ease both;
+}
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+  color: var(--burnt-deep);
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+.step-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.9rem auto 0;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  opacity: 0.8;
+  transition: opacity 0.25s ease;
+}
+.step-back:hover { opacity: 1; }
+.step-back svg { width: 14px; height: 14px; }
+.step-back:focus-visible {
+  outline: 2px solid var(--burnt);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------- count cards (party size, drinkers) ---------- */
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+/* Drink options run 0..N, so the column count is set per party size (see
+   drinkColumns in RsvpForm) — otherwise two options sit in a three-column
+   grid and look stranded. */
+.count-grid--drinks {
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+/* On the narrowest phones four guest tiles across get too cramped. The
+   drink tiles keep their computed columns so the rows stay even. */
+@media (max-width: 380px) {
+  .count-grid:not(.count-grid--drinks) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.count {
+  display: block;
+  cursor: pointer;
+}
+.count input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.count-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-height: 84px;
+  padding: 0.8rem 0.4rem;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: 12px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.count-number {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--burnt-deep);
+}
+.count-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--burnt-deep);
+}
+.count-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--burnt-soft);
+}
+.count-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.6;
+  line-height: 1.25;
+}
+.count:hover .count-box {
+  border-color: var(--blush-deep);
+}
+.count input:checked + .count-box {
+  background: var(--peach);
+  border-color: var(--burnt);
+  box-shadow: 0 8px 20px -12px rgba(109, 44, 13, 0.6);
+}
+.count input:checked + .count-box .count-label {
+  opacity: 0.8;
+}
+.count input:focus-visible + .count-box {
+  outline: 2px solid var(--burnt);
+  outline-offset: 2px;
+}
+
+.field-error {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--burnt-deep);
+  font-weight: 400;
+}
+.form-error {
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  background: var(--blush-wash);
+  border: 1px solid var(--blush-deep);
+  color: var(--burnt-deep);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ---------- choice cards ---------- */
+.choices {
+  display: grid;
+  gap: 0.7rem;
+}
+@media (min-width: 480px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice {
+  display: block;
+  position: relative;
+  cursor: pointer;
+}
+/* The real radio stays in the DOM for keyboard and screen readers, but the
+   visible control is .choice-box. */
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.choice-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 52px;
+  height: 100%;
+  justify-content: center;
+  /* Centred to match the count tiles — the form body is left-aligned, so
+     these need to opt out explicitly. */
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem 1.1rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: 12px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+.choice-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--burnt-soft);
+  margin-bottom: 0.35rem;
+  transition: color 0.25s ease;
+}
+.choice input:checked + .choice-box .choice-icon {
+  color: var(--burnt-deep);
+}
+.choice-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--burnt-deep);
+}
+.choice-sub {
+  font-size: 0.78rem;
+  color: var(--ink);
+  opacity: 0.65;
+}
+.choice:hover .choice-box {
+  border-color: var(--blush-deep);
+}
+/* Selected: peach fill, matching the cover button and music toggle. */
+.choice input:checked + .choice-box {
+  background: var(--peach);
+  border-color: var(--burnt);
+  box-shadow: 0 8px 20px -12px rgba(109, 44, 13, 0.6);
+}
+.choice input:checked + .choice-box .choice-sub {
+  opacity: 0.8;
+}
+.choice input:focus-visible + .choice-box {
+  outline: 2px solid var(--burnt);
+  outline-offset: 2px;
+}
+.choice input:disabled + .choice-box {
+  cursor: default;
+}
+
+.rsvp-submit {
+  width: 100%;
+  justify-content: center;
+  /* Breathing room between the answer and the button that commits it. */
+  margin-top: 2rem;
+}
+.rsvp-submit:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}
+
+/* ---------- thank-you / already-replied panel ---------- */
+.rsvp-panel {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.4rem 1.6rem;
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 18px 40px -26px rgba(109, 44, 13, 0.45);
+}
+.rsvp-panel svg {
+  width: 34px;
+  height: 34px;
+  color: var(--burnt-soft);
+  margin-bottom: 0.9rem;
+}
+.rsvp-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--burnt-deep);
+  margin-bottom: 0.6rem;
+}
+.rsvp-panel-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink);
+  opacity: 0.85;
+  margin-bottom: 1.4rem;
+}
+.rsvp-panel .btn {
+  font-size: 0.8rem;
+  padding: 0.8rem 1.8rem;
+}
+
+/* ================= FOOTER ================= */
+/* Cream, not peach — the RSVP band above it is peach, and two peach blocks
+   in a row read as one long slab with no ending. */
+.footer {
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+  padding: 3.6rem var(--edge-pad) 2.8rem;
+  border-top: 1px solid var(--blush);
+}
+.footer svg {
+  width: 30px;
+  height: 30px;
+  color: var(--burnt-soft);
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: heart-beat 2.8s ease-in-out infinite;
+}
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.16); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  56% { transform: scale(1); }
+}
+.footer-thanks {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--burnt-deep);
+  margin-bottom: 0.2rem;
+}
+.footer-names {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 3.4vw, 1.15rem);
+  color: var(--burnt-soft);
+  margin-bottom: 1.4rem;
+}
+.footer-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.55;
+  line-height: 1.7;
+}
+
+/* ================= MUSIC TOGGLE ================= */
+.music-toggle {
+  position: fixed;
+  top: clamp(0.9rem, 3vw, 1.5rem);
+  right: clamp(0.9rem, 3vw, 1.5rem);
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  /* Paused: plain white with a soft peach edge. */
+  background: var(--white);
+  color: var(--burnt-deep);
+  border: 1px solid var(--peach);
+  box-shadow: 0 8px 22px -10px rgba(109, 44, 13, 0.45);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+    transform 0.25s ease, box-shadow 0.3s ease;
+}
+.music-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.music-toggle:hover {
+  transform: scale(1.06);
+}
+.music-toggle:focus-visible {
+  outline: 2px solid var(--burnt);
+  outline-offset: 3px;
+}
+/* Playing: fills with peach — same treatment as the cover button, so the
+   state change is obvious without going dark. */
+.music-toggle.is-playing {
+  background: var(--peach);
+  color: var(--burnt-deep);
+  border-color: var(--peach);
+  box-shadow: 0 10px 26px -10px rgba(109, 44, 13, 0.6);
+}
+.music-toggle.is-playing svg {
+  animation: music-pulse 1.8s ease-in-out infinite;
+}
+
+/* Before the music has ever played, the browser is holding it back — a soft
+   pulse invites the tap that releases it. Stops for good once it has played,
+   so a deliberate pause is never nagged at. */
+.music-toggle.is-waiting {
+  animation: music-waiting 2.6s ease-in-out infinite;
+}
+@keyframes music-waiting {
+  0%, 68%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px -10px rgba(109, 44, 13, 0.45);
+  }
+  34% {
+    transform: scale(1.09);
+    box-shadow: 0 10px 26px -8px rgba(109, 44, 13, 0.7);
+  }
+}
+@keyframes music-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+@media (min-width: 720px) {
+  .venue-grid {
+    grid-template-columns: 1fr;
+  }
+}
