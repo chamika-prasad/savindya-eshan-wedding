@@ -40,6 +40,9 @@ regard to letter case. The form looks up the name and asks only whether that
 person will attend. Submitting sends the code, matched name, and answer to the
 Google Form; each will appear as a separate column in its response sheet.
 
+Open `/user-list` on the deployed site to view each guest's code and name and
+copy a personalized invitation message with that guest's RSVP link.
+
 ### Configure Google Forms submission
 
 Create a Google Form with these three questions, in this order:

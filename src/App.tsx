@@ -9,8 +9,9 @@ import Timeline from './components/Timeline';
 import Venue from './components/Venue';
 import RSVP from './components/RSVP';
 import Footer from './components/Footer';
+import UserList from './components/UserList';
 
-export default function App() {
+function InvitationPage() {
   const [opened, setOpened] = useState(false);
 
   return (
@@ -34,5 +35,13 @@ export default function App() {
         </main>
       )}
     </>
+  );
+}
+
+export default function App() {
+  return window.location.pathname.replace(/\/+$/, '') === '/user-list' ? (
+    <UserList />
+  ) : (
+    <InvitationPage />
   );
 }
