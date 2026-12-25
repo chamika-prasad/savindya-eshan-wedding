@@ -35,7 +35,7 @@ export const guestNamesByCode: Readonly<Record<string, string>> = {
 ```
 
 Send each guest a link containing their code in the `code` query parameter,
-such as `https://eshan-wedding-cck9.vercel.app/?code=GM8LXM`. Codes are matched without
+such as `https://savindya-eshan-wedding.vercel.app/?code=GM8LXM`. Codes are matched without
 regard to letter case. The form looks up the name and asks only whether that
 person will attend. Submitting sends the code, matched name, and answer to the
 Google Form; each will appear as a separate column in its response sheet.
