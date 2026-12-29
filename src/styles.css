@@ -20,8 +20,8 @@
   --ink: #4a2418;          /* warm brown body text                           */
 
   /* Type */
-  --font-display: 'Cormorant Garamond', 'Georgia', serif;
-  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Editorial', serif;
+  --font-body: 'Jost', 'Geometric', Humanist, sans-serif;
 
   --section-pad: clamp(3.5rem, 8vw, 6.5rem);
   --edge-pad: clamp(1.25rem, 6vw, 4rem);
@@ -106,6 +106,17 @@ img {
   margin: 0 auto;
   position: relative;
   z-index: 2;
+}
+
+.couple-photo-section .section-inner {
+  display: flex;
+  justify-content: center;
+}
+.couple-photo-section img {
+  max-height: 680px;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px -24px rgba(109, 44, 13, 0.32);
 }
 
 .user-list-page {
@@ -1097,6 +1108,18 @@ img {
   font-size: 0.95rem;
   opacity: 0.8;
   margin-bottom: 1.6rem;
+}
+.venue-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--blush);
+  box-shadow: 0 20px 44px -24px rgba(109, 44, 13, 0.32);
+}
+.venue-photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
 }
 .map-frame {
   border-radius: 16px;

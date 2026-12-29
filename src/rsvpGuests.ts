@@ -3,10 +3,9 @@
  * Add one entry per guest using a unique code, for example: CODE: 'Full Name'.
  */
 export const guestNamesByCode: Readonly<Record<string, string>> = {
-  GM8LXM: 'Chamika Prasad',
-  AB12CD: 'Lahiru Guathilaka',
-  WED2027: 'Sahan Chanthuranga',
-
+  'GM8LXM': 'Chamika Prasad',
+  'AB12CD': 'Lahiru Kavinda',
+  'WED2027': 'Sahan Chanthuranga',
   'KM-WYQP': 'Kavindu Medhanga',
   'HW-7FU3': 'Hirushan Wikramasuriya',
   'CR-7BF2': 'Chamika Rathnayake',
@@ -95,4 +94,5 @@ export const guestNamesByCode: Readonly<Record<string, string>> = {
   'S-D3LZ': 'Sajitha',
   'N-X83P': 'Nimasha',
   'S-GLEZ': 'Sachi',
+  'AE-JKL3': 'Suneth Liyanarachchi'
 };

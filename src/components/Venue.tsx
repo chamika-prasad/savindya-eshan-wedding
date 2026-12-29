@@ -20,6 +20,10 @@ export default function Venue() {
           </p>
         </Reveal>
 
+        <Reveal className="venue-photo">
+          <img src="/vinrich-lake-resort.jpeg" alt={`${venue.name}`} />
+        </Reveal>
+
         <Reveal className="map-frame">
           <iframe
             src={mapSrc}

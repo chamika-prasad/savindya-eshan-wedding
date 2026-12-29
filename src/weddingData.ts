@@ -75,7 +75,7 @@ export const couple: Couple = {
 // ISO string used by the countdown + "add to calendar" links.
 // Kept in Asia/Colombo local time (+05:30).
 export const weddingDateISO = '2027-01-22T09:00:00+05:30';
-export const weddingDateDisplay = 'Monday, 22nd January 2027';
+export const weddingDateDisplay = 'Friday, 22nd January 2027';
 export const ceremonyTimeDisplay = '9.00 AM onwards';
 
 // Heading above the countdown clock. Some alternatives if you'd like a
@@ -93,13 +93,13 @@ export const venue: Venue = {
     ' https://maps.app.goo.gl/1q3tsHWRonPWnzze6?g_st=iw',
 }
 
-export const rsvpDeadlineDisplay = '5th October 2026';
+export const rsvpDeadlineDisplay = '15th January 2027';
 
 // ── RSVP form wiring ─────────────────────────────────────────────
 // Set these using the Google Form's formResponse URL and the entry IDs for
 // its Code, Name, and Attendance questions. See README → "Collecting RSVPs".
 export const rsvpConfig: RsvpConfig = {
-  endpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSfXij11C1Hzirpan1KhN7CZPxK6wyHXdyCHw_aPGsW5LSwHUg/formResponse',
+  endpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSdlRJP3FcM23QIjVHK-IzDX5RnE0ilR-p1pSXVEloNazyncPg/formResponse',
 
   fields: {
     code: 'entry.2042312834', // ← question 1: Invitation code

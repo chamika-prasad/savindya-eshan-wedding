@@ -10,7 +10,7 @@ export default function Footer() {
       <p className="footer-thanks">Thank You!</p>
       <p className="footer-names">{names}</p>
       <p className="footer-meta">
-        {names} · {weddingDateDisplay}
+        {weddingDateDisplay}
       </p>
     </footer>
   );

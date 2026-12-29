@@ -26,6 +26,11 @@ function InvitationPage() {
       {opened && (
         <main>
           <Invitation />
+          <section className="section section--cream couple-photo-section">
+            <div className="section-inner">
+              <img src="/eshan-savindya.jpeg" alt="Eshan and Savindya together" />
+            </div>
+          </section>
           {/* <Countdown /> */}
           {/* <Slideshow /> */}
           <Timeline />
