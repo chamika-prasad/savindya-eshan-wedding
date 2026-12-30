@@ -12,7 +12,7 @@ function createInvitationMessage(code: string, name: string): string {
 With great joy, we invite you to celebrate our special day with us! 💍✨
 
 📅 *Friday, 22nd January 2027*
-📍 *Lakewood Chateau Ballroom Piliyandala*
+📍 *Vinrich Lake Resort, Piliyandala*
 ⏰ *9:00 AM onwards*
 
 Please RSVP here:
